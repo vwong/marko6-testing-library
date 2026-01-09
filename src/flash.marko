@@ -1,0 +1,21 @@
+export interface Input {
+  messages: string[];
+}
+
+<let/messages=input.messages>
+
+<div>
+  <for|message, index| of=messages by=(f) => `${f.id}`>
+    <button
+      aria-label="Dismiss"
+      onClick() {
+        messages = [
+          ...messages.slice(0, index),
+          ...messages.slice(index + 1),
+        ];
+      }>
+      $!{message}
+    </button>
+  </for>
+</div>
+

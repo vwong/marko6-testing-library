@@ -1,0 +1,19 @@
+{
+  "name": "marko6-testing-library",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@marko/testing-library": "^6.4.1",
+    "@marko/vite": "^5.4.2",
+    "marko": "^6.0.130",
+    "vite": "^7.3.1",
+    "vitest": "^4.0.16"
+  }
+}
