@@ -1,10 +1,32 @@
 import { defineConfig } from "vitest/config";
-import type { PluginOption } from "vite";
+import { playwright } from "@vitest/browser-playwright";
 import marko from "@marko/vite";
 
 export default defineConfig({
-  plugins: [marko() as PluginOption],
+  plugins: [marko()],
   test: {
-    environment: "jsdom",
+    projects: [
+      {
+        plugins: [marko()],
+        test: {
+          css: true,
+          include: ["**/*.markotest.ts"],
+          name: "browser",
+          browser: {
+            enabled: true,
+            provider: playwright(),
+            // headless: true,
+            instances: [{ browser: "chromium" }],
+          },
+        },
+      },
+      {
+        test: {
+          include: ["**/*.test.ts"],
+          name: "unit",
+          environment: "node",
+        },
+      },
+    ],
   },
 });

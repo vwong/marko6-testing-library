@@ -1,15 +1,15 @@
 import { fireEvent, render } from "@marko/testing-library";
 import { describe, expect, it } from "vitest";
-import template from "./flash.marko";
+import template from "./events.marko";
 
-describe("<flash/>", () => {
+describe("<events/>", () => {
   it("can be dismissed", async () => {
     const { getByLabelText, getByText, queryByText } = await render(template, {
       messages: ["hello"],
     });
     const dismiss = getByLabelText("Dismiss");
 
-    expect(getByText("hello")).toBeDefined();
+    expect(getByText("hello")).toBeInTheDocument();
 
     await fireEvent.click(dismiss);
 

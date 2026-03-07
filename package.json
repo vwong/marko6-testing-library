@@ -10,10 +10,13 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "marko": "^6.0.155"
+  },
+  "devDependencies": {
     "@marko/testing-library": "^6.4.1",
-    "@marko/vite": "^5.4.2",
-    "marko": "^6.0.130",
+    "@marko/vite": "^5.4.3",
+    "@vitest/browser-playwright": "^4.0.18",
     "vite": "^7.3.1",
-    "vitest": "^4.0.16"
+    "vitest": "^4.0.18"
   }
 }
